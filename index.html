@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REMIX FS RANDOM PICK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rainbow-top-bar" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff3358" />
+                <stop offset="25%" stop-color="#ffd60a" />
+                <stop offset="55%" stop-color="#22e584" />
+                <stop offset="80%" stop-color="#18c8ff" />
+                <stop offset="100%" stop-color="#c84bff" />
+              </linearGradient>
+            </defs>
+            <path d="M7 25L12.5 7H21.5C24.8 7 26.5 8.8 25.7 12C25.1 14.4 23.4 16 20.9 16.5L24.5 25H19.4L16.3 17.2H13.9L11.8 25H7ZM15.1 13.4H18.9C20.2 13.4 21 12.8 21.3 11.7C21.6 10.6 20.9 10.1 19.6 10.1H16L15.1 13.4Z" fill="url(#brandGrad)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">REMIX FS</h1>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-sub">RANDOM PICK</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnToggleSound" class="icon-btn" type="button" title="효과음 켜기/끄기" aria-label="효과음 켜기/끄기">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="btn-label" id="soundLabel">효과음 ON</span>
+        </button>
+
+        <button id="btnFullscreen" class="icon-btn" type="button" title="전체화면 전환" aria-label="전체화면 전환">
+          <svg id="iconFsEnter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg id="iconFsExit" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="btn-label" id="fsLabel">전체화면</span>
+        </button>
+
+        <button id="btnOpenPanel" class="icon-btn primary-outline" type="button" title="설정 및 회원·기록 관리" aria-label="설정 및 관리">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="btn-label">설정</span>
+          <span class="btn-badge" id="headerWinnerBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Main Stage -->
+    <main class="main-stage">
+      <!-- Quick Info Pills -->
+      <div class="stage-meta-bar" aria-label="현재 추첨 설정">
+        <button class="meta-pill mode-slot" id="pillMode" type="button" data-open-tab="settings">
+          <span class="dot"></span>
+          <span>추첨 방식</span>
+          <strong id="pillModeVal">슬롯머신</strong>
+        </button>
+        <button class="meta-pill" id="pillCount" type="button" data-open-tab="settings">
+          <span>추첨 인원</span>
+          <strong id="pillCountVal">1명</strong>
+        </button>
+        <button class="meta-pill" id="pillDup" type="button" data-open-tab="settings">
+          <span>중복 당첨</span>
+          <strong id="pillDupVal">금지</strong>
+        </button>
+        <button class="meta-pill" id="pillHistory" type="button" data-open-tab="history">
+          <span>최근 당첨</span>
+          <strong id="pillLatestVal">없음</strong>
+        </button>
+      </div>
+
+      <!-- Large Animation Arena -->
+      <section class="arena-card" id="arenaCard" aria-live="polite">
+        <div class="arena-glow" aria-hidden="true"></div>
+
+        <div class="stage-status-badge" id="stageStatusBadge">
+          <span class="pulse-dot"></span>
+          <span id="stageStatusText">READY TO PICK</span>
+        </div>
+
+        <!-- Mode 1: Slot Machine -->
+        <div class="slot-stage" id="slotStage">
+          <div class="slot-window">
+            <div class="slot-neighbor" id="slotPrev">REMIX FS</div>
+            <div class="slot-center-band">
+              <span class="slot-chevron left" aria-hidden="true">
+                <svg viewBox="0 0 16 32" fill="none">
+                  <path d="M2 4L13 16L2 28" stroke="url(#brandGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="slot-main-name is-idle" id="slotMainName">추첨을 시작하세요</div>
+              <span class="slot-chevron right" aria-hidden="true">
+                <svg viewBox="0 0 16 32" fill="none">
+                  <path d="M2 4L13 16L2 28" stroke="url(#brandGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <div class="slot-neighbor" id="slotNext">RANDOM PICK</div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Roulette -->
+        <div class="roulette-stage" id="rouletteStage">
+          <div class="roulette-wrap">
+            <svg class="roulette-pointer" id="roulettePointer" width="38" height="44" viewBox="0 0 38 44" fill="none" aria-hidden="true">
+              <path d="M19 42L4 12C2.6 9.2 4.6 6 7.7 6H30.3C33.4 6 35.4 9.2 34 12L19 42Z" fill="#ffffff" stroke="#07080c" stroke-width="3" />
+              <circle cx="19" cy="14" r="4.5" fill="url(#brandGrad)" />
+            </svg>
+            <canvas id="rouletteCanvas" width="760" height="760"></canvas>
+          </div>
+
+          <div class="roulette-winner-overlay" id="rouletteWinnerOverlay">
+            <div class="roulette-winner-label" id="rouletteWinnerLabel">WINNER</div>
+            <div class="roulette-winner-name" id="rouletteWinnerName"></div>
+            <button type="button" class="roulette-overlay-dismiss" id="btnDismissRouletteOverlay">룰렛 다시 보기</button>
+          </div>
+        </div>
+
+        <!-- Mode 3: Instant -->
+        <div class="instant-stage" id="instantStage">
+          <div class="instant-main-name is-idle" id="instantMainName">추첨을 시작하세요</div>
+        </div>
+
+        <!-- Multi-winner batch display -->
+        <div class="batch-winners-bar" id="batchWinnersBar"></div>
+      </section>
+
+      <!-- Primary Draw Button -->
+      <div class="draw-controls">
+        <button id="btnDraw" class="draw-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+          <span id="btnDrawText">추첨 시작</span>
+        </button>
+        <div class="space-hint">
+          <span class="kbd">SPACE</span>
+          <span>키를 눌러서 바로 추첨할 수 있습니다</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Stats Bar -->
+    <footer class="stats-bar" aria-label="회원 및 추첨 현황">
+      <div class="stat-card s-total">
+        <span class="stat-label">전체 회원</span>
+        <span class="stat-value"><span id="statTotal">22</span><span class="stat-unit">명</span></span>
+      </div>
+      <div class="stat-card s-eligible">
+        <span class="stat-label">추첨 대상</span>
+        <span class="stat-value"><span id="statEligible">22</span><span class="stat-unit">명</span></span>
+      </div>
+      <div class="stat-card s-remaining">
+        <span class="stat-label">남은 인원</span>
+        <span class="stat-value"><span id="statRemaining">22</span><span class="stat-unit">명</span></span>
+      </div>
+      <div class="stat-card s-winners">
+        <span class="stat-label">당첨 인원</span>
+        <span class="stat-value"><span id="statWinners">0</span><span class="stat-unit">명</span></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Management & Settings Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" role="dialog" aria-modal="true" aria-label="설정 및 관리 패널">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span class="drawer-title-bar"></span>
+        <span>REMIX FS 관리 패널</span>
+      </div>
+      <button id="btnClosePanel" class="close-btn" type="button" aria-label="패널 닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-tab="settings" aria-selected="true">추첨 설정</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="members" aria-selected="false">
+        회원 관리 <span class="tab-count" id="tabMembersCount">22</span>
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="history" aria-selected="false">
+        추첨 기록 <span class="tab-count" id="tabHistoryCount">0</span>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: SETTINGS -->
+      <div class="tab-pane active" id="pane-settings">
+        <div class="setting-group">
+          <span class="setting-label">추첨 방식</span>
+          <div class="mode-grid">
+            <button type="button" class="mode-card active" data-mode="slot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <line x1="3" y1="14" x2="21" y2="14"></line>
+              </svg>
+              <div>
+                <div class="mode-card-title">슬롯머신</div>
+                <div class="mode-card-desc">빠르게 회전 후 감속 공개</div>
+              </div>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="roulette">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="12" y1="3" x2="12" y2="21"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+              </svg>
+              <div>
+                <div class="mode-card-title">룰렛</div>
+                <div class="mode-card-desc">동일 영역 원형 룰렛 회전</div>
+              </div>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="instant">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <div>
+                <div class="mode-card-title">즉시 추첨</div>
+                <div class="mode-card-desc">대기 없이 즉시 결과 공개</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">추첨 인원</span>
+          <div class="setting-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">한 번에 추첨할 인원 수</span>
+                <span class="setting-desc">2명 이상 선택 시 순차적으로 공개됩니다.</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="btnCountMinus" aria-label="인원 감소">−</button>
+                <input type="number" class="stepper-input" id="inputDrawCount" min="1" max="50" value="1" aria-label="추첨 인원 수" />
+                <button type="button" class="stepper-btn" id="btnCountPlus" aria-label="인원 증가">+</button>
+              </div>
+            </div>
+            <div class="preset-chips" id="countPresets">
+              <button type="button" class="preset-chip active" data-count="1">1명</button>
+              <button type="button" class="preset-chip" data-count="2">2명</button>
+              <button type="button" class="preset-chip" data-count="3">3명</button>
+              <button type="button" class="preset-chip" data-count="5">5명</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">추첨 규칙 및 효과</span>
+          <div class="setting-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">중복 당첨 허용</span>
+                <span class="setting-desc">끄면 이미 당첨된 회원은 다음 추첨에서 자동 제외됩니다.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chkAllowDuplicate" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div style="height:1px; background:var(--border-subtle);"></div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">추첨 및 당첨 효과음</span>
+                <span class="setting-desc">긴장감 있는 틱 사운드와 축하 팡파르를 재생합니다.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chkSoundEnabled" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MEMBERS -->
+      <div class="tab-pane" id="pane-members">
+        <form class="add-member-form" id="addMemberForm">
+          <input type="text" class="text-input" id="inputNewMember" placeholder="새 회원 이름 입력 (중복 불가)" maxlength="20" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">추가</button>
+        </form>
+
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnSelectAll">전체 선택</button>
+            <button type="button" class="btn btn-sm" id="btnDeselectAll">전체 해제</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="btnRestoreDefault">기본 명단 복구</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:-10px;">
+          체크를 해제하면 회원을 삭제하지 않고 추첨 대상에서만 제외할 수 있습니다.
+        </div>
+
+        <div class="member-list" id="memberList"></div>
+      </div>
+
+      <!-- TAB 3: HISTORY -->
+      <div class="tab-pane" id="pane-history">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm btn-primary" id="btnCopyHistory">결과 복사</button>
+            <button type="button" class="btn btn-sm" id="btnUndoLast">직전 추첨 취소</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="btnClearHistory">기록 초기화</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:-10px;">
+          기록을 초기화하거나 개별 삭제해도 회원 명단은 유지되며 추첨 대상으로 자동 복구됩니다.
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Custom Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <div class="modal-title" id="confirmTitle">확인</div>
+      <div class="modal-message" id="confirmMessage"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnConfirmCancel">취소</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmOk">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
